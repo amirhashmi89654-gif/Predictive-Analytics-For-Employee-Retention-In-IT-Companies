@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IT Employee Retention System</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">Employee Retain<span class="accent">IT</span></div>
+      <div class="actions">
+        <input id="search" class="input" placeholder="Search name, role, department..." />
+        <select id="filter" class="input"></select>
+        <button id="addBtn" class="btn primary">+ Add Employee</button>
+        <a href="/login.html" class="btn">Login</a>
+        <a href="/admin" class="btn">Admin</a>
+        <a href="/analytics" class="btn">Analytics</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <aside class="panel stats">
+        <div class="stat">
+          <div class="large" id="total">0</div>
+          <div class="label">Total Employees</div>
+        </div>
+        <div class="stat">
+          <div class="large" id="atrisk">0</div>
+          <div class="label">At Risk (Low Rating)</div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-title">By Department</div>
+          <canvas id="deptChart" height="140"></canvas>
+        </div>
+
+        <div class="card small-card">
+          <button id="export" class="btn">Export JSON</button>
+          <button id="importBtn" class="btn">Import</button>
+          <input id="importFile" type="file" accept="application/json" style="display:none" />
+        </div>
+      </aside>
+
+      <section class="panel content">
+        <div class="toolbar">
+          <h2>Employees</h2>
+          <div class="controls">
+            <select id="sort" class="input">
+              <option value="joined_desc">Newest joined</option>
+              <option value="joined_asc">Oldest joined</option>
+              <option value="rating_desc">Rating high → low</option>
+              <option value="rating_asc">Rating low → high</option>
+            </select>
+            <button id="clearStorage" class="btn danger">Reset</button>
+          </div>
+        </div>
+
+        <div class="table-wrap card">
+          <table class="emp-table" aria-label="Employees table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Department</th>
+                <th>Joined</th>
+                <th>Rating</th>
+                <th>Risk</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+
+        <footer class="foot">Frontend connected to Flask + MySQL backend. Use the UI to manage employees.</footer>
+      </section>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal" aria-hidden="true">
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <header class="modal-head">
+          <h3 id="modalTitle">Add Employee</h3>
+          <button id="closeModal" class="btn icon">✕</button>
+        </header>
+        <form id="employeeForm" class="form">
+          <div class="form-grid">
+            <label>Full name<input id="name" name="name" required /></label>
+            <label>Role<input id="role" name="role" required /></label>
+            <label>Department<input id="department" name="department" required /></label>
+            <label>Joined date<input id="joined" name="joined" type="date" /></label>
+            <label>Rating (1-5)<input id="rating" name="rating" type="number" min="1" max="5" required /></label>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="cancel" class="btn">Cancel</button>
+            <button type="submit" id="save" class="btn primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
